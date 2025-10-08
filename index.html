@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jogo das 4 Cartas com WhatsApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 200px);
+      gap: 20px;
+    }
+
+    .card {
+      width: 200px;
+      height: 250px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card-front {
+      background: white;
+      color: #333;
+    }
+
+    .card-back {
+      background: #2b7de9;
+      color: white;
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body>
+  <h1>Jogo das 4 Cartas</h1>
+  <div class="grid">
+    <div class="card" data-msg="Carta 1 foi escolhida!">
+      <div class="card-inner">
+        <div class="card-front">Carta 1</div>
+        <div class="card-back">Resposta 1</div>
+      </div>
+    </div>
+
+    <div class="card" data-msg="Carta 2 foi escolhida!">
+      <div class="card-inner">
+        <div class="card-front">Carta 2</div>
+        <div class="card-back">Resposta 2</div>
+      </div>
+    </div>
+
+    <div class="card" data-msg="Carta 3 foi escolhida!">
+      <div class="card-inner">
+        <div class="card-front">Carta 3</div>
+        <div class="card-back">Resposta 3</div>
+      </div>
+    </div>
+
+    <div class="card" data-msg="Carta 4 foi escolhida!">
+      <div class="card-inner">
+        <div class="card-front">Carta 4</div>
+        <div class="card-back">Resposta 4</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const phoneNumber = '5541992615352'; // coloque o número desejado (com DDI e DDD, sem +)
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const message = encodeURIComponent(card.getAttribute('data-msg'));
+        const link = `https://wa.me/${phoneNumber}?text=${message}`;
+
+        // abre o WhatsApp em nova aba
+        window.open(link, '_blank');
+
+        // depois vira a carta
+        setTimeout(() => {
+          card.classList.toggle('is-flipped');
+        }, 800);
+      });
+    });
+  </script>
+</body>
+</html>
